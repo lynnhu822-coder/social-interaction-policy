@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>員工社群互動辦法｜iSKI</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --blue: #00358E;
+    --gray: #53565A;
+    --white: #ffffff;
+    --light-bg: #f5f7fb;
+    --border: #d8dde8;
+    --check: #00358E;
+    --red: #d33f2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--white);
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Header */
+  .doc-header {
+    background: var(--blue);
+    color: var(--white);
+    padding: 48px 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .doc-header .brand {
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+    margin-bottom: 10px;
+  }
+  .doc-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+  }
+  .doc-header .meta {
+    text-align: right;
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 2;
+  }
+
+  /* Body layout */
+  .doc-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 60px 80px;
+  }
+
+  /* Section */
+  .section {
+    margin-bottom: 44px;
+  }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--blue);
+    text-transform: uppercase;
+    border-left: 3px solid var(--blue);
+    padding-left: 10px;
+    margin-bottom: 16px;
+  }
+  .section p {
+    color: var(--gray);
+    margin-bottom: 10px;
+  }
+
+  /* Info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+  }
+  .info-card {
+    background: var(--light-bg);
+    border-radius: 6px;
+    padding: 18px 22px;
+  }
+  .info-card .label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .info-card .value {
+    font-size: 15px;
+    color: var(--gray);
+    font-weight: 500;
+  }
+
+  /* Platform tabs */
+  .platform-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Noto Sans TC', sans-serif;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: var(--gray);
+    opacity: 0.5;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .tab-btn.active {
+    opacity: 1;
+    color: var(--blue);
+    border-bottom: 2px solid var(--blue);
+    font-weight: 700;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead tr {
+    background: var(--blue);
+    color: var(--white);
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child { border-bottom: none; }
+  tbody td {
+    padding: 13px 16px;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: var(--light-bg); }
+
+  .check-yes { color: var(--blue); font-weight: 700; font-size: 16px; }
+  .check-no  { color: #bbb; font-size: 16px; }
+
+  /* Select checkboxes */
+  .select-col {
+    text-align: center;
+    width: 80px;
+  }
+  .select-col input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Account note */
+  .account-note {
+    background: var(--light-bg);
+    border-left: 3px solid var(--blue);
+    padding: 14px 20px;
+    border-radius: 0 6px 6px 0;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--gray);
+  }
+  .account-note strong { color: var(--blue); }
+
+  /* Risk notice */
+  .risk-notice {
+    background: #fff8f7;
+    border: 1px solid #f5ccc7;
+    border-left: 3px solid var(--red);
+    border-radius: 0 6px 6px 0;
+    padding: 16px 20px;
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 8px;
+  }
+  .risk-notice .risk-label {
+    font-weight: 700;
+    color: var(--red);
+    margin-bottom: 4px;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Divider */
+  hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+  /* Footer */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 640px) {
+    .doc-header { padding: 32px 24px 28px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .doc-header .meta { text-align: left; }
+    .doc-body { padding: 32px 24px 60px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .doc-footer { padding: 20px 24px; flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <div>
+    <div class="brand">iSKI INTERNAL POLICY</div>
+    <h1>員工免費課程<br>社群互動辦法</h1>
+  </div>
+  <div class="meta">
+    <div>文件版本：v1.0</div>
+    <div>制定日期：2026 年 6 月</div>
+    <div>提案單位：行銷部</div>
+    <div>執行單位：管理部</div>
+  </div>
+</div>
+
+<div class="doc-body">
+
+  <!-- 一、目的 -->
+  <div class="section">
+    <div class="section-title">一、目的</div>
+    <p>iSKI 提供員工免費機上課程作為員工福利，鼓勵員工親身體驗品牌服務。員工完成課程後，透過個人社群帳號對官方帳號進行互動，有助於累積品牌口碑與社群觸及，並使員工更深入了解品牌內容。</p>
+    <p>本辦法旨在規範互動形式、查核方式及執行流程，供管理部參考執行。</p>
+  </div>
+
+  <!-- 二、適用對象 -->
+  <div class="section">
+    <div class="section-title">二、適用對象</div>
+    <p>所有已領取或將領取免費機上課程徽章（初階課、中階課）之員工，不限部門、職別及聘用形式。</p>
+    <p>本辦法自公告日起生效，<strong>不溯及既往</strong>，公告前已完成課程者不在本辦法規範範圍內。</p>
+  </div>
+
+  <!-- 三、執行規範 -->
+  <div class="section">
+    <div class="section-title">三、執行規範</div>
+
+    <div class="info-grid" style="margin-bottom: 20px;">
+      <div class="info-card">
+        <div class="label">執行時間</div>
+        <div class="value">工作時間內完成</div>
+      </div>
+      <div class="info-card">
+        <div class="label">互動對象</div>
+        <div class="value">iSKI 官方 IG 或 FB 粉專，擇一</div>
+      </div>
+      <div class="info-card">
+        <div class="label">帳號資格</div>
+        <div class="value">員工自願提供可供查核之個人社群帳號</div>
+      </div>
+      <div class="info-card">
+        <div class="label">查核頻率</div>
+        <div class="value">由管理部決定（建議月查或季查）</div>
+      </div>
+    </div>
+
+    <div class="account-note">
+      <strong>帳號說明：</strong>公開帳號由管理部透過後台直接核對；私密帳號由員工截圖呈報至管理部指定表單。員工有權選擇使用私密帳號，公司不強制要求公開個人社群帳號。
+    </div>
+  </div>
+
+  <!-- 四、互動形式 -->
+  <div class="section">
+    <div class="section-title">四、互動形式選擇</div>
+    <p style="margin-bottom: 16px;">以下為各平台可採用之互動形式分析，請管理部或主管勾選採用項目後確認。</p>
+
+    <div class="platform-tabs">
+      <button class="tab-btn active" onclick="switchTab('ig')">Instagram</button>
+      <button class="tab-btn" onclick="switchTab('fb')">Facebook</button>
+    </div>
+
+    <!-- IG -->
+    <div class="tab-panel active" id="tab-ig">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="select-col">採用</th>
+              <th>互動形式</th>
+              <th>後台可查核</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="ig-like"></td>
+              <td>按讚（貼文）</td>
+              <td><span class="check-no">✗</span></td>
+              <td>只能截圖呈報，可取消按讚</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="ig-comment"></td>
+              <td>留言</td>
+              <td><span class="check-yes">✓</span></td>
+              <td>後台可看帳號與內容</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="ig-story"></td>
+              <td>限動愛心反應</td>
+              <td><span class="check-yes">✓</span></td>
+              <td>後台可看帳號</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="ig-save"></td>
+              <td>儲存</td>
+              <td><span class="check-no">✗</span></td>
+              <td>只有總數，看不到誰儲存</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="ig-share"></td>
+              <td>分享至限動</td>
+              <td><span class="check-no">✗</span></td>
+              <td>若對方帳號為私密則看不到</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- FB -->
+    <div class="tab-panel" id="tab-fb">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="select-col">採用</th>
+              <th>互動形式</th>
+              <th>後台可查核</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="fb-like"></td>
+              <td>按讚（貼文）</td>
+              <td><span class="check-yes">✓</span></td>
+              <td>FB 粉專後台可看完整按讚名單</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="fb-comment"></td>
+              <td>留言</td>
+              <td><span class="check-yes">✓</span></td>
+              <td>後台可看帳號與內容</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="fb-story"></td>
+              <td>限動愛心反應</td>
+              <td><span class="check-yes">✓</span></td>
+              <td>後台可看帳號</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="fb-save"></td>
+              <td>儲存</td>
+              <td><span class="check-no">✗</span></td>
+              <td>只有總數，看不到誰儲存</td>
+            </tr>
+            <tr>
+              <td class="select-col"><input type="checkbox" id="fb-share"></td>
+              <td>分享至限動</td>
+              <td><span class="check-no">✗</span></td>
+              <td>若對方帳號為私密則看不到</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 五、查核流程 -->
+  <div class="section">
+    <div class="section-title">五、查核流程</div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="label">公開帳號</div>
+        <div class="value">管理部直接透過社群後台核對，無需員工自報</div>
+      </div>
+      <div class="info-card">
+        <div class="label">私密帳號</div>
+        <div class="value">員工截圖呈報至管理部指定表單（Google Form 或其他管道）</div>
+      </div>
+      <div class="info-card">
+        <div class="label">查核頻率</div>
+        <div class="value">由管理部依實際執行狀況決定，建議月查或季查</div>
+      </div>
+      <div class="info-card">
+        <div class="label">執行單位</div>
+        <div class="value">管理部負責彙整核對，行銷部提供後台數據協助</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 六、風險提示 -->
+  <div class="section">
+    <div class="section-title">六、風險提示</div>
+    <div class="table-wrap" style="margin-bottom: 24px;">
+      <table>
+        <thead>
+          <tr>
+            <th>風險項目</th>
+            <th>對應法條</th>
+            <th>風險等級</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>強制使用個人帳號</td>
+            <td>就業服務法第5條第2項第2款、憲法第22條</td>
+            <td>中</td>
+          </tr>
+          <tr>
+            <td>福利附條件懲罰</td>
+            <td>勞動基準法第71條</td>
+            <td>中</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="risk-notice" style="margin-bottom: 16px;">
+      <div class="risk-label">⚠ 風險一：強制使用個人帳號</div>
+      <p style="margin-bottom: 10px;"><strong>就業服務法第5條第2項第2款：</strong></p>
+      <p style="margin-bottom: 10px; padding-left: 12px; border-left: 2px solid #f5ccc7; font-style: italic; color: #555;">「雇主招募或僱用員工，不得有下列情事：……二、違反求職人或員工之意思，留置其國民身分證、工作憑證或其他證明文件，或要求提供非屬就業所需之隱私資料。」</p>
+      <p style="margin-bottom: 10px;"><strong>憲法第22條（隱私權保障）：</strong></p>
+      <p style="margin-bottom: 10px; padding-left: 12px; border-left: 2px solid #f5ccc7; font-style: italic; color: #555;">「凡人民之其他自由及權利，不妨害社會秩序公共利益者，均受憲法之保障。」</p>
+      <p>員工個人社群帳號屬私人資訊，司法院釋字第603號解釋明確將資訊隱私權列為憲法保障範疇。<strong>若公司強制要求員工使用個人帳號並提供帳號資料供查核，可能構成「要求提供非屬就業所需之隱私資料」，違反就服法第5條，雇主得依同法第67條裁處新臺幣6萬元以上30萬元以下罰鍰。</strong><br><br>本辦法已採「員工自願提供」原則，降低此風險。
+      </p>
+    </div>
+
+    <div class="risk-notice" style="margin-bottom: 16px;">
+      <div class="risk-label">⚠ 風險二：福利附條件懲罰</div>
+      <p style="margin-bottom: 10px;"><strong>勞動基準法第71條：</strong></p>
+      <p style="margin-bottom: 10px; padding-left: 12px; border-left: 2px solid #f5ccc7; font-style: italic; color: #555;">「工作規則，違反法令之強制或禁止規定或其他有關該事業適用之團體協約規定者，無效。」</p>
+      <p>若辦法中訂有「未完成互動則停止福利資格」等懲罰條款，而該福利已構成勞動條件之一部分，則以工作規則片面附加義務並予懲處，可能被認定違反法令強制規定而無效，且員工得依勞基法第14條第1項第6款以「雇主違反勞工法令，致有損害勞工權益之虞」為由，不經預告終止勞動契約。<br><br><strong>建議本辦法之執行以鼓勵為主，避免訂定懲罰性條款。</strong>
+      </p>
+    </div>
+
+    <div class="risk-notice">
+      <div class="risk-label">⚠ 風險三：隱性業配揭露</div>
+      <p>依公平交易委員會對於業配揭露之規範精神，具僱傭關係之員工以個人帳號互動時，若未揭露與品牌之利益關係，可能涉及隱性業配之疑慮。<strong>建議評估是否要求員工互動時加註「#員工」或類似標籤，以利合規。</strong>
+      </p>
+    </div>
+  </div>
+
+</div><!-- end doc-body -->
+
+<div class="doc-footer">
+  <span>iSKI 行銷部制定｜僅供內部使用</span>
+  <span>本辦法如有修訂，以最新版本為準</span>
+</div>
+
+<script>
+  function switchTab(platform) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    document.getElementById('tab-' + platform).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
