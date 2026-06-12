@@ -479,6 +479,13 @@
 
 </div><!-- end doc-body -->
 
+<div id="selection-summary" style="display:none; max-width:860px; margin:0 auto 0; padding:0 60px 32px;">
+  <div style="background:#e8eef8; border-left:3px solid #00358E; border-radius:0 6px 6px 0; padding:18px 22px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:0.12em; color:#00358E; margin-bottom:10px;">✔ 已選用互動形式</div>
+    <div id="summary-content" style="font-size:14px; color:#53565A;"></div>
+  </div>
+</div>
+
 <div class="doc-footer">
   <span>iSKI 行銷部制定｜僅供內部使用</span>
   <span>本辦法如有修訂，以最新版本為準</span>
@@ -491,6 +498,59 @@
     document.getElementById('tab-' + platform).classList.add('active');
     event.target.classList.add('active');
   }
+
+  const checkboxMeta = {
+    'ig-like':    { platform: 'Instagram', label: '按讚（貼文）' },
+    'ig-comment': { platform: 'Instagram', label: '留言' },
+    'ig-story':   { platform: 'Instagram', label: '限動愛心反應' },
+    'ig-save':    { platform: 'Instagram', label: '儲存' },
+    'ig-share':   { platform: 'Instagram', label: '分享至限動' },
+    'fb-like':    { platform: 'Facebook',  label: '按讚（貼文）' },
+    'fb-comment': { platform: 'Facebook',  label: '留言' },
+    'fb-story':   { platform: 'Facebook',  label: '限動愛心反應' },
+    'fb-save':    { platform: 'Facebook',  label: '儲存' },
+    'fb-share':   { platform: 'Facebook',  label: '分享至限動' },
+  };
+
+  function updateAll() {
+    Object.keys(checkboxMeta).forEach(id => {
+      const cb = document.getElementById(id);
+      if (!cb) return;
+      const row = cb.closest('tr');
+      if (cb.checked) {
+        row.style.background = '#e8eef8';
+        row.style.fontWeight = '500';
+      } else {
+        row.style.background = '';
+        row.style.fontWeight = '';
+      }
+    });
+
+    const ig = [], fb = [];
+    Object.keys(checkboxMeta).forEach(id => {
+      const cb = document.getElementById(id);
+      if (cb && cb.checked) {
+        const { platform, label } = checkboxMeta[id];
+        if (platform === 'Instagram') ig.push(label);
+        else fb.push(label);
+      }
+    });
+
+    const summaryEl = document.getElementById('selection-summary');
+    if (ig.length === 0 && fb.length === 0) {
+      summaryEl.style.display = 'none';
+      return;
+    }
+    summaryEl.style.display = 'block';
+    let html = '';
+    if (ig.length > 0) html += `<div style="margin-bottom:6px;"><strong>Instagram：</strong>${ig.join('、')}</div>`;
+    if (fb.length > 0) html += `<div><strong>Facebook：</strong>${fb.join('、')}</div>`;
+    document.getElementById('summary-content').innerHTML = html;
+  }
+
+  document.addEventListener('change', function(e) {
+    if (e.target.type === 'checkbox') updateAll();
+  });
 </script>
 
 </body>
